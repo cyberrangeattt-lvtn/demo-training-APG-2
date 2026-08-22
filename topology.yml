@@ -1,4 +1,4 @@
-name: demo-trainning-APG
+name: demo-trainning-APG-2
 
 hosts:
   - name: attacker
@@ -12,12 +12,6 @@ hosts:
       image: debian-12-x86_64
       mgmt_user: debian
     flavor: standard.small
-
-  # - name: client
-  #   base_box:
-  #     image: debian-12-x86_64
-  #     mgmt_user: debian
-  #   flavor: standard.small
 
 routers:
   - name: router
@@ -45,10 +39,6 @@ net_mappings:
   - host: server
     network: target-switch
     ip: 10.1.26.9
-
-  # - host: client
-  #   network: target-switch
-  #   ip: 10.1.26.4
 
 router_mappings:
   - router: router
