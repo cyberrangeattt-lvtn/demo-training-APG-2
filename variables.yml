@@ -1,0 +1,22 @@
+lab_username:
+  type: username
+
+lab_password:
+  type: password
+  length: 10
+
+root_flag:
+  type: text
+
+lab_username2:
+  type: username
+
+lab_password2:
+  type: password
+  length: 20
+
+backdoor_flag:
+  type: text
+
+hidden_context:
+  type: text
