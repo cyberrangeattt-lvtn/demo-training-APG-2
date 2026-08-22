@@ -1,10 +1,4 @@
 ---
-# provisioning/roles/server/tasks/main.yml
-#
-# Install & set up vsftpd 2.3.4 on the `server` host.
-# The source archive is bundled with the role at:
-#     provisioning/roles/server/files/vsftpd-2.3.4.tar.gz
-# vsftpd 2.3.4 is not in Debian 12 repos, so it is built from that tarball.
 
 - name: Install build dependencies
   ansible.builtin.apt:
@@ -34,7 +28,7 @@
 
 - name: Unpack the bundled vsftpd 2.3.4 source
   ansible.builtin.unarchive:
-    src: vsftpd-2.3.4.tar.gz          # picked up from the role's files/ dir
+    src: vsftpd-2.3.4.tar.gz
     dest: /usr/local/src
     creates: /usr/local/src/vsftpd-2.3.4/Makefile
 
@@ -43,11 +37,6 @@
     path: /usr/local/sbin/vsftpd
   register: vsftpd_installed
 
-# The bundled tarball ships pre-built 32-bit object files, and vsf_findlibs.sh
-# can't locate the libraries under Debian 12's multiarch paths.
-# Instead of patching vsf_findlibs.sh (which may silently fail or exit early),
-# we override the Makefile's LIBS variable directly on the make command line.
-# -fcommon restores pre-GCC-10 behaviour the 2011 source relies on.
 - name: Build vsftpd 2.3.4 from source
   when: not vsftpd_installed.stat.exists
   block:
@@ -167,8 +156,6 @@
     content: "{{ flag }}\n"
     mode: '0600'
 
-##########
-
 - name: Ensure OpenSSH server and client are installed
   ansible.builtin.apt:
     name:
@@ -249,7 +236,7 @@
  
         ╔═══════════════════════════════════════════════════════╗
         ║                                                       ║
-        ║   [+] SSH KEY PERSISTENCE ESTABLISHED                 ║
+        ║   [+] LOGIN SUCCESSFUL                                ║
         ║                                                       ║
         ║   {{ persistence_flag }}
         ║                                                       ║
